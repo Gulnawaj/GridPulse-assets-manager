@@ -1,0 +1,9 @@
+{
+  "name": "substation-asset-inventory-planner",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix server run dev",
+    "test": "npm --prefix server test",
+    "seed": "npm --prefix server run db:seed"
+  }
+}
