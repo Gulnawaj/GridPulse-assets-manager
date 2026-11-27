@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum AssetType {
+  POWER_TRANSFORMER
+  CIRCUIT_BREAKER
+  SWITCHGEAR
+  SURGE_ARRESTER
+  PROTECTION_RELAY
+  STATION_BATTERY
+}
+
+enum Condition {
+  GOOD
+  FAIR
+  POOR
+  CRITICAL
+}
+
+enum Criticality {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum MaintenanceType {
+  INSPECTION
+  REPAIR
+  OVERHAUL
+  TESTING
+}
+
+model Substation {
+  id             String  @id @default(cuid())
+  name           String  @unique
+  location       String
+  voltageLevelKv Int
+  assets         Asset[]
+}
+
+model Asset {
+  id                String           @id @default(cuid())
+  name              String
+  type              AssetType
+  substationId      String
+  substation        Substation       @relation(fields: [substationId], references: [id], onDelete: Cascade)
+  installDate       DateTime
+  expectedLifeYears Int
+  condition         Condition
+  criticality       Criticality
+  customersServed   Int
+  hasBackup         Boolean
+  replacementCost   Int
+  manufacturer      String
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  maintenanceLogs   MaintenanceLog[]
+
+  @@index([substationId])
+  @@index([type])
+  @@index([condition])
+}
+
+model MaintenanceLog {
+  id             String          @id @default(cuid())
+  assetId        String
+  asset          Asset           @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  date           DateTime
+  type           MaintenanceType
+  notes          String
+  cost           Int
+  conditionAfter Condition?
+
+  @@index([assetId, date])
+}

@@ -1,0 +1,21 @@
+export const scoringConfig = {
+  condition: { GOOD: 0.1, FAIR: 0.4, POOR: 0.7, CRITICAL: 1.0 },
+  criticality: { LOW: 0.3, MEDIUM: 0.6, HIGH: 1.0 },
+  maintenanceIntervals: {
+    POWER_TRANSFORMER: 12,
+    CIRCUIT_BREAKER: 12,
+    SWITCHGEAR: 12,
+    SURGE_ARRESTER: 24,
+    PROTECTION_RELAY: 24,
+    STATION_BATTERY: 6,
+  },
+  pofWeights: { age: 0.4, condition: 0.4, maintenance: 0.2 },
+  cofWeights: { criticality: 0.35, customers: 0.3, backup: 0.2, cost: 0.15 },
+  maxAgeMultiplier: 1.2,
+  maxOverdueMultiplier: 2,
+  customersCap: 100000,
+  replacementCostCap: 50000000,
+  actionThresholds: { replace: 45, maintain: 20 },
+  maintenanceCostRatio: 0.05,
+  riskReduction: { REPLACE: 0.9, MAINTAIN: 0.35 },
+};
