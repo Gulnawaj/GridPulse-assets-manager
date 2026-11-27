@@ -136,5 +136,59 @@ GridPulse/
 
 
 ```
+## Getting Started
+
+### Prerequisites
+* Node.js 18+
+* npm
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/Gulnawaj/GridPulse-assets-manager
+cd GridPulse
+```
+
+### 2. Configure & start the backend
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file in `server/` (adjust values to match your environment):
+```env
+PORT=4000
+CORS_ORIGIN=http://localhost:5173
+# Add your database connection string if applicable 
+```
+
+Start the server:
+```bash
+npm run dev
+```
+
+### 3. Configure & start the frontend
+```bash
+cd ../client
+npm install
+```
+
+Create a `.env` file in `client/`:
+```env
+VITE_API_URL=http://localhost:4000/api
+```
+
+Start the Vite dev server:
+```bash
+npm run dev
+```
+
+### 4. Run tests & production build
+```bash
+# Backend unit tests
+cd server && npm test
+
+# Frontend production build
+cd client && npm run build
+```
 
 
