@@ -9,6 +9,14 @@ describe("planner", () => {
     expect(makePlan([item("a", "REPLACE", 80, 100)], 0).selected).toHaveLength(
       0,
     ));
+  it("prioritizes zero-cost risk reduction", () => {
+    const plan = makePlan(
+      [item("paid", "REPLACE", 100, 100), item("free", "REPLACE", 50, 0)],
+      0,
+    );
+
+    expect(plan.selected.map((candidate) => candidate.asset.id)).toEqual(["free"]);
+  });
   it("selects all affordable candidates and never duplicates action", () => {
     const p = makePlan(
       [item("a", "REPLACE", 80, 100), item("b", "MAINTAIN", 40, 100)],
