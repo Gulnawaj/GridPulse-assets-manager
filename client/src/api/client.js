@@ -22,7 +22,7 @@ export const getPlan = (budget) =>
   api.get("/plan", { params: { budget } }).then((r) => r.data);
 export const getSubstations = () => api.get("/substations").then((r) => r.data);
 export const addMaintenance = (id, data) =>
-  api.post(`/assets/${id}/maintenance`, data);
+  api.post(`/assets/${id}/maintenance`, data).then((r) => r.data);
 export const createAsset = (data) => api.post("/assets", data).then((r) => r.data);
 export const updateAsset = (id, data) => api.put(`/assets/${id}`, data).then((r) => r.data);
 export default api;

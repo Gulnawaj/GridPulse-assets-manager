@@ -22,10 +22,15 @@ function DashboardSkeleton() {
 }
 
 export default function Dashboard() {
-  const { data: summary } = useQuery({ queryKey: ["summary"], queryFn: getSummary });
-  const { data: assets = [] } = useQuery({ queryKey: ["assets", {}], queryFn: () => getAssets({}) });
+  const { data: summary, isError: isSummaryError, error: summaryError, refetch: refetchSummary } = useQuery({ queryKey: ["summary"], queryFn: getSummary });
+  const { data: assets, isError: isAssetsError, error: assetsError, refetch: refetchAssets } = useQuery({ queryKey: ["assets", {}], queryFn: () => getAssets({}) });
 
-  if (!summary) {
+  if ((isSummaryError && !summary) || (isAssetsError && !assets)) {
+    const error = summaryError || assetsError;
+    return <section className="panel"><h1>Could not load dashboard</h1><p>{error.message}</p><button onClick={() => { refetchSummary(); refetchAssets(); }}>Retry</button></section>;
+  }
+
+  if (!summary || !assets) {
     return <DashboardSkeleton />;
   }
 

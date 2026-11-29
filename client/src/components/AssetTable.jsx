@@ -19,8 +19,13 @@ export default function AssetTable({ assets }) {
           </tr>
         </thead>
         <tbody>
+          {!assets.length && (
+            <tr>
+              <td colSpan="6">No assets match the current filters.</td>
+            </tr>
+          )}
           {assets.map((a) => (
-            <tr key={a.id} onMouseEnter={() => queryClient.prefetchQuery({ queryKey: ["asset", a.id], queryFn: () => getAsset(a.id) })}>
+            <tr key={a.id} onMouseEnter={() => queryClient.prefetchQuery({ queryKey: ["asset", String(a.id)], queryFn: () => getAsset(a.id) })}>
               <td>
                 <Link to={`/inventory/${a.id}`}>{a.name}</Link>
                 <small>{a.substation?.name}</small>

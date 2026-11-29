@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Link, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Inventory from "./pages/Inventory.jsx";
@@ -22,6 +22,7 @@ export default function App() {
           <Route path="/inventory" element={<Inventory />} />
           <Route path="/inventory/:id" element={<AssetDetail />} />
           <Route path="/plan" element={<ActionPlan />} />
+          <Route path="*" element={<section className="panel"><h1>Page not found</h1><Link to="/">Return to dashboard</Link></section>} />
         </Routes>
       </main>
     </>

@@ -77,9 +77,10 @@ export default function ActionPlan() {
     return () => window.clearTimeout(timeoutId);
   }, [budget]);
 
-  const { data: plan, isFetching: isPlanLoading } = useQuery({
+  const { data: plan, isFetching: isPlanLoading, isError, error, refetch } = useQuery({
     queryKey: ["plan", debouncedBudget],
     queryFn: () => getPlan(debouncedBudget),
+    placeholderData: (previousData) => previousData,
   });
 
   const planItems = useMemo(() => (plan ? createPlanItems(plan) : []), [plan]);
@@ -98,6 +99,10 @@ export default function ActionPlan() {
     if (activeTab === "Deferred") return item.status === "deferred";
     return item.action === activeTab.toUpperCase();
   });
+
+  if (isError && !plan) {
+    return <section className="panel"><h1>Could not load action plan</h1><p>{error.message}</p><button onClick={() => refetch()}>Retry</button></section>;
+  }
 
   if (!plan) {
     return <ActionPlanSkeleton />;
@@ -121,7 +126,7 @@ export default function ActionPlan() {
         </div>
         <label className="budget-control">
           <span>Available budget</span>
-          <strong>{formatCurrency(budget)}</strong>
+          <strong>{formatCurrency(summary.budget ?? debouncedBudget)}</strong>
           <input
             type="range"
             min="0"
