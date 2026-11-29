@@ -2,6 +2,8 @@
 
 **Risk-based electrical asset management and budget-constrained maintenance planning for power utilities.**
 
+🔗live - https://grid-pulse-assets-manager-g4y5.vercel.app
+
 GridPulse helps grid engineers prioritize which substation assets to **replace**, **maintain**, or **monitor** by scoring every asset on Probability of Failure (PoF) × Consequence of Failure (CoF) and optimizing interventions against a real-world capital budget.
 
 ---
