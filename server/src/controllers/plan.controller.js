@@ -47,8 +47,8 @@ function rankAssets(assets) {
 }
 
 export async function getPlan(req, res) {
-  const budget = req.query.budget;
-  const cacheKey = `plan:${budget ?? ""}`;
+  const normalizedBudget = Math.max(0, Number(req.query.budget) || 0);
+  const cacheKey = `plan:${normalizedBudget}`;
   const cachedPlan = getCachedResponse(cacheKey);
 
   if (cachedPlan) {
@@ -57,7 +57,7 @@ export async function getPlan(req, res) {
 
   const assets = await prisma.asset.findMany({ select: scoredAssetSelect });
   const ranked = rankAssets(assets);
-  const plan = makePlan(ranked, budget);
+  const plan = makePlan(ranked, normalizedBudget);
   const rankedAssets = ranked.map((item) => ({
     ...item.asset,
     score: item.score,

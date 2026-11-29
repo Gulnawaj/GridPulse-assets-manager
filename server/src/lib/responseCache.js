@@ -1,5 +1,6 @@
 const cache = new Map();
 const cacheTtlMs = 30_000;
+const MAX_ENTRIES = 100;
 
 export function getCachedResponse(key) {
   const cached = cache.get(key);
@@ -13,6 +14,11 @@ export function getCachedResponse(key) {
 }
 
 export function setCachedResponse(key, value) {
+  if (!cache.has(key) && cache.size >= MAX_ENTRIES) {
+    const oldestKey = cache.keys().next().value;
+    cache.delete(oldestKey);
+  }
+
   cache.set(key, { value, expiresAt: Date.now() + cacheTtlMs });
 }
 

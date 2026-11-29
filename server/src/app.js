@@ -18,7 +18,9 @@ const allowedOrigins = new Set(
 const corsOptions = {
   origin(origin, callback) {
     if (!origin || allowedOrigins.has(origin)) return callback(null, true);
-    return callback(new Error("Origin not allowed by CORS"));
+    const error = new Error("Origin not allowed by CORS");
+    error.status = 403;
+    return callback(error);
   },
 };
 

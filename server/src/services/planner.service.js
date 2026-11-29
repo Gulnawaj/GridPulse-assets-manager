@@ -14,7 +14,7 @@ export function makePlan(ranked, budget) {
 
     // Estimate the risk reduction delivered by the selected action.
     const riskReduction = item.score.riskScore * c.riskReduction[action];
-    const value = cost ? riskReduction / cost : 0;
+    const value = cost > 0 ? riskReduction / cost : Infinity;
 
     return { ...item, action, cost, riskReduction, value };
   });
