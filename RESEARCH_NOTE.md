@@ -84,7 +84,9 @@ $$\text{PoF} = 0.40 \cdot S_{\text{age}} + 0.40 \cdot S_{\text{cond}} + 0.20 \cd
 
 $$\text{CoF} = 0.35 \cdot S_{\text{crit}} + 0.30 \cdot S_{\text{cust}} + 0.20 \cdot S_{\text{backup}} + 0.15 \cdot S_{\text{cost}}$$
 
-$$\text{Risk Score} = \operatorname{clamp}_{[0, 100]}\!\left(\operatorname{round}(\text{PoF} \times \text{CoF} \times 100,\ 1)\right), \qquad \text{Health Index} = \operatorname{clamp}_{[0, 100]}\!\left(\operatorname{round}((1 - \text{PoF}) \times 100)\right)$$
+$$\text{Risk Score} = \text{clamp}_{[0, 100]}\!\left(\text{round}(\text{PoF} \times \text{CoF} \times 100, 1)\right)$$
+
+$$\text{Health Index} = \text{clamp}_{[0, 100]}\!\left(\text{round}((1 - \text{PoF}) \times 100)\right)$$
 
 Every sub-score is explicitly bounded in `[0, 1]` so malformed or extreme inputs cannot produce `NaN`, `Infinity`, or distorted fleet rankings. The **Age Score** ($S_{\text{age}} = \min(\text{ageYears} / \text{expectedLifeYears},\ 1.2) / 1.2$) caps at `1.2×` expected life so legacy assets operating in extended service remain differentiated past 100% nominal life without mathematically drowning out condition signals. The **Condition Score** ($S_{\text{cond}}$) maps `{ GOOD: 0.1, FAIR: 0.4, POOR: 0.7, CRITICAL: 1.0 }`, keeping `GOOD` at `0.1` rather than `0.0` to reflect non-zero random in-service failure probability on the classical reliability bathtub curve. The **Maintenance Delay Score** ($S_{\text{maint}} = \min(\text{monthsSinceMaintenance} / \text{interval},\ 2.0) / 2.0$) caps at `2.0×` the asset class's preventive interval and falls back to `installDate` when an asset has never been maintained, ensuring undocumented assets are flagged as overdue rather than silently assumed healthy. On the consequence axis, `criticality` maps `{ LOW: 0.3, MEDIUM: 0.6, HIGH: 1.0 }` (35%), `customersServed` normalizes linearly against a `100,000`-customer cap (30%), `hasBackup` assigns `0.3` with redundancy versus `1.0` without backup (20%—acknowledging that N-1 backup mitigates outage severity without eliminating switchover or N-1-1 exposure), and `replacementCost` normalizes against the ₹5 Cr cap (15%).
 
