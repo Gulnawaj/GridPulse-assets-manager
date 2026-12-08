@@ -84,10 +84,34 @@ export async function getAsset(req, res) {
 }
 
 export async function createAsset(req, res) {
+  const {
+    name,
+    type,
+    substationId,
+    installDate,
+    expectedLifeYears,
+    condition,
+    criticality,
+    customersServed,
+    hasBackup,
+    replacementCost,
+    manufacturer,
+  } = req.body;
+
   const assetData = {
-    ...req.body,
-    installDate: new Date(req.body.installDate),
+    name,
+    type,
+    substationId,
+    installDate: new Date(installDate),
+    expectedLifeYears: Number(expectedLifeYears),
+    condition,
+    criticality,
+    customersServed: Number(customersServed),
+    hasBackup: Boolean(hasBackup),
+    replacementCost: Number(String(replacementCost).replace(/,/g, "")),
+    manufacturer,
   };
+
   const asset = await prisma.asset.create({
     data: assetData,
     include: assetDetailInclude,
